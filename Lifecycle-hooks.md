@@ -1,3 +1,5 @@
+code here: https://github.com/BosH9/angular-csr/tree/life-cyle-hooks
+
 ## ngOnInit
 
 Once Angular sets the component’s inputs, it triggers ngOnInit. This hook is used for initialization tasks that only need to run once when the component is created, such as fetching data from an API or setting up initial configurations
@@ -99,3 +101,31 @@ export class ChildComponent implements OnInit, DoCheck {
   }
 }
 ```
+
+## ngAfterContentInit
+
+A lifecycle hook that is called after Angular has fully initialized all content of a directive. It will run only once when the projected content is initialized. Define an ngAfterContentInit() method to handle any additional initialization tasks.
+
+The afterContentInit function gets called when the external component content has been initialized (Careful, initialized! Not rendered).
+
+## ngAfterContentChecked
+
+A lifecycle hook that is called after the default change detector has completed checking all content of a directive. It will run after the content has been checked and most of the time it's during a change detection cycle.
+
+In other words, the ngAfterContentChecked() is an Angular lifecycle hook that is called each time after Angular has checked and updated the component's projected content.
+
+After firing the AfterContentInit() Angular will fire another callback: AfterContentChecked(). This life-cycle is being fired after Angular has finished checking all the component's reference stuff (Input, Output, DI, and so on).
+
+## ngAfterViewInit
+
+A lifecycle hook that is called after Angular has fully initialized a component's view. Define an ngAfterViewInit() method to handle any additional initialization tasks.
+
+## ngAfterViewChecked
+
+A lifecycle hook that is called after the default change detector has completed checking a component's view for changes.
+
+## ngOnDestroy
+
+Cleanup just before Angular destroys the directive or component. Unsubscribe Observables and detach event handlers to avoid memory leaks.
+
+<img width="1624" height="1056" alt="image" src="https://github.com/user-attachments/assets/7250df70-2765-447a-be7b-7992dac5c10d" />

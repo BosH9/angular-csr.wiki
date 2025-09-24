@@ -26,6 +26,8 @@ By placing the API call in ngOnInit, you ensure that the data fetching logic run
 
 Just be cautious not to put long-running operations here, as that could delay the component's rendering.
 
+Called once, after the first ngOnChanges(). ngOnInit() is still called even when ngOnChanges() is not (which is the case when there are no template-bound inputs).
+
 ## ngOnChanges
 This lifecycle hooks runs whenever the component input values are changed.
 
@@ -49,6 +51,8 @@ export class ProductComponent implements OnChanges {
 ```
 
 In this example, ngOnChanges detects changes to the product input and triggers logic to update the component accordingly.
+
+Called before ngOnInit() (if the component has bound inputs) and whenever one or more data-bound input properties change.
 
 ## ngDoCheck
 
@@ -102,11 +106,15 @@ export class ChildComponent implements OnInit, DoCheck {
 }
 ```
 
+Called immediately after ngOnChanges() on every change detection run, and immediately after ngOnInit() on the first run.
+
 ## ngAfterContentInit
 
 A lifecycle hook that is called after Angular has fully initialized all content of a directive. It will run only once when the projected content is initialized. Define an ngAfterContentInit() method to handle any additional initialization tasks.
 
 The afterContentInit function gets called when the external component content has been initialized (Careful, initialized! Not rendered).
+
+Called once after the first ngDoCheck().
 
 ## ngAfterContentChecked
 
@@ -116,16 +124,24 @@ In other words, the ngAfterContentChecked() is an Angular lifecycle hook that is
 
 After firing the AfterContentInit() Angular will fire another callback: AfterContentChecked(). This life-cycle is being fired after Angular has finished checking all the component's reference stuff (Input, Output, DI, and so on).
 
+Called after ngAfterContentInit() and every subsequent ngDoCheck().
+
 ## ngAfterViewInit
 
 A lifecycle hook that is called after Angular has fully initialized a component's view. Define an ngAfterViewInit() method to handle any additional initialization tasks.
+
+Called once after the first ngAfterContentChecked().
 
 ## ngAfterViewChecked
 
 A lifecycle hook that is called after the default change detector has completed checking a component's view for changes.
 
+Called after the ngAfterViewInit() and every subsequent ngAfterContentChecked().
+
 ## ngOnDestroy
 
 Cleanup just before Angular destroys the directive or component. Unsubscribe Observables and detach event handlers to avoid memory leaks.
+
+Called immediately before Angular destroys the directive or component.
 
 <img width="1624" height="1056" alt="image" src="https://github.com/user-attachments/assets/7250df70-2765-447a-be7b-7992dac5c10d" />

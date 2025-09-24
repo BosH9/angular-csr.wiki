@@ -4,18 +4,20 @@ For example
 
 Let’s consider a dashboard component that loads user data when it’s first initialized. Here’s how ngOnInit helps you ensure data fetching occurs at the right moment:
 
-export class DashboardComponent implements OnInit {
-  userData: any;
+```
+export class DashboardComponent implements OnInit {  
+  userData: any;  
 
-  ngOnInit() {
-	console.log('Component initialized!');
-	this.fetchUserData();
-  }
+  ngOnInit() {  
+	console.log('Component initialized!');  
+	this.fetchUserData();  
+  }  
 
-  fetchUserData() {
-	// Logic to fetch user data from an API
-  }
-}
+  fetchUserData() {  
+	// Logic to fetch user data from an API  
+  }  
+}  
+```
 By placing the API call in ngOnInit, you ensure that the data fetching logic runs once, right after the component has been fully initialized. It’s a good idea to use ngOnInit for tasks such as fetching data, setting default values, or preparing resources.
 
 Just be cautious not to put long-running operations here, as that could delay the component's rendering.

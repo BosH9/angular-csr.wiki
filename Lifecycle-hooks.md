@@ -1,5 +1,7 @@
 code here: https://github.com/BosH9/angular-csr/tree/life-cyle-hooks
 
+A component's lifecycle is the sequence of steps that happen between the component's creation and its destruction. Each step represents a different part of Angular's process for rendering components and checking them for updates over time.
+
 ## ngOnInit
 
 Once Angular sets the component’s inputs, it triggers ngOnInit. This hook is used for initialization tasks that only need to run once when the component is created, such as fetching data from an API or setting up initial configurations

@@ -1,3 +1,5 @@
+Code: https://github.com/BosH9/angular-csr/blob/cb4992d38add4ad1ca8f4eb7310efb5a69b5c73e/src/app/features/interpolation/interpolation.ts#L9
+
 Angular interpolation is a way to bind data from your component to the HTML template. It allows you to embed expressions within double curly braces ({{ }}) in the template, and Angular will replace those expressions with the actual values from your component.
 
 Here’s a basic example:

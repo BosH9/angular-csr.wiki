@@ -1,3 +1,5 @@
+Code: https://github.com/BosH9/angular-csr/blob/818c153e681b56bee1216207aef70bbd2b78bbd7/src/app/features/product-details/product-details.ts#L26
+
 Ensures the isolation of styles defined within a component and prevents styles defined in one component from affecting or being affected by styles in other components.
 
 * Emulated View Encapsulation: Dynamically generates unique attributes to isolate styles within a component, ensuring they don’t affect or get affected by styles in other components.
